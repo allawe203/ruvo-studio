@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+renders/
+frames*/
+out/
+tts/*.onnx
+tts/*.bin
+*.mp4
+*.wav
+*.log
