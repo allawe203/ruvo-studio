@@ -62,3 +62,12 @@ tools/merge.sh test3d.mp4 24 test3d.wav renders/cloud renders/vps
 
 `merge.sh` stops if a frame is missing in the middle and prints which ones.
 Use `-` instead of a wav for a silent video.
+
+### Shared queue with work stealing (all machines busy until the end)
+
+`tools/render_queue.py <name> <up:FRAME|down:FRAME> <out_dir> [W H SAMPLES] [--push]`
+claims 30-frame chunks on the `claims` branch (a push lands only if nobody pushed in between, so no chunk is
+rendered twice), renders them, and when its own direction runs out takes any chunk still free anywhere.
+- laptop: `$env:RUVO_JPEG="1"; $env:RUVO_THREADS="8"; .venv\Scripts\python.exe tools\render_queue.py laptop up:0 renders\laptop --push`
+- vps:    `RUVO_JPEG=1 RUVO_THREADS=3 NICE=10 .venv/bin/python tools/render_queue.py vps up:1860 renders/vps --push`
+- cloud:  `RUVO_JPEG=1 python tools/render_queue.py cloud down:5932 <out_dir>`

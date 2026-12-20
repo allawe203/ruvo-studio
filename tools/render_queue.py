@@ -1,12 +1,13 @@
 """Shared render queue with work stealing, for several machines rendering one episode together.
 
-Frames are split into chunks of CHUNK frames. Before rendering a chunk, a machine claims it by pushing a tag
-`claim-NNN` to origin. GitHub accepts a new tag only once, so two machines can never claim the same chunk.
+Frames are split into chunks of CHUNK frames. Before rendering a chunk, a machine claims it by adding a file NNN.txt
+to the `claims` branch on origin. A push lands only if nobody else pushed in between, so two machines can
+never claim the same chunk.
 Each machine walks the chunks in its own order (for example the laptop from frame 0 upwards, the cloud from the
 end downwards). When its own direction runs out, it carries on with whatever chunks are still unclaimed anywhere,
 so every machine stays busy until the whole episode is done.
 
-usage:  python tools/queue.py <name> <order> <out_dir> [W H SAMPLES] [--push]
+usage:  python tools/render_queue.py <name> <order> <out_dir> [W H SAMPLES] [--push]
   name    short machine name: laptop, vps, cloud ...
   order   up:<frame>   start at <frame> and go up, then take what is left below, going down
           down:<frame> start at <frame> and go down, then take what is left above, going up
@@ -35,22 +36,46 @@ def git(*a, check=True):
     return r
 
 
+BR = "claims"   # one branch holds a file per claimed chunk; a push only lands if nobody pushed in between
+
+
+def _remote_tree():
+    r = git("fetch", "-q", "origin", f"+refs/heads/{BR}:refs/remotes/origin/{BR}", check=False)
+    if r.returncode:
+        return None, set()
+    head = git("rev-parse", f"refs/remotes/origin/{BR}").stdout.strip()
+    names = git("ls-tree", "--name-only", head).stdout.split()
+    return head, {int(n.split(".")[0]) for n in names if n.split(".")[0].isdigit()}
+
+
 def claimed():
-    out = git("ls-remote", "--tags", "origin", "claim-*").stdout
-    return {int(l.rsplit("claim-", 1)[1]) for l in out.splitlines() if "claim-" in l and not l.endswith("^{}")}
+    return _remote_tree()[1]
 
 
 def claim(name, c):
-    tree = subprocess.run(["git", "mktree"], cwd=REPO, input="", capture_output=True, text=True).stdout.strip()
-    msg = f"claim {name} chunk {c} {datetime.datetime.utcnow().isoformat()}Z"
-    sha = git("commit-tree", tree, "-m", msg).stdout.strip()
-    r = git("push", "-q", "origin", f"{sha}:refs/tags/claim-{c:03d}", check=False)
-    if r.returncode == 0:
-        return True
-    err = r.stderr.lower()
-    if "already exists" in err or "rejected" in err:
-        return False
-    raise RuntimeError("could not claim (sign-in or network problem?): " + r.stderr.strip())
+    for _ in range(20):
+        head, taken = _remote_tree()
+        if c in taken:
+            return False
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(REPO, ".git", "claims-index"))
+        run = lambda *a, inp=None: subprocess.run(["git", *a], cwd=REPO, env=env, input=inp, capture_output=True, text=True, check=True).stdout.strip()
+        if head:
+            run("read-tree", head)
+        else:
+            run("read-tree", "--empty")
+        note = f"{name} {datetime.datetime.utcnow().isoformat()}Z\n"
+        blob = run("hash-object", "-w", "--stdin", inp=note)
+        run("update-index", "--add", "--cacheinfo", f"100644,{blob},{c:03d}.txt")
+        tree = run("write-tree")
+        sha = run("commit-tree", tree, *(["-p", head] if head else []), "-m", f"{name} claims chunk {c}")
+        r = git("push", "-q", "origin", f"{sha}:refs/heads/{BR}", check=False)
+        if r.returncode == 0:
+            return True
+        err = r.stderr.lower()
+        if not any(k in err for k in ("rejected", "fetch first", "non-fast-forward", "stale info", "failed to push")):
+            raise RuntimeError("could not claim (sign-in or network problem?): " + r.stderr.strip())
+        time.sleep(1)
+    raise RuntimeError(f"could not claim chunk {c}: too many conflicting pushes")
 
 
 def order(spec):
