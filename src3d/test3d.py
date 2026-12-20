@@ -33,11 +33,13 @@ outs = ["mint", "sky", "lilac", "berry", "grandpa", "chief"]
 for i in range(12):
     sd = -1 if i % 2 else 1
     p = L.cast(outs[i % len(outs)])
-    p.place((sd * (6.0 + 1.2 * ((i * 7) % 3)), 4 + i * 5.3, 0.25), sd * math.radians(90) + math.radians(20 * ((i % 3) - 1)))
+    px, py = L.clear_spot(sd * (6.0 + 1.2 * ((i * 7) % 3)), 4 + i * 5.3)
+    p.place((px, py, 0.25), sd * math.radians(90) + math.radians(20 * ((i % 3) - 1)))
     p.pose(wave_pose() if i % 3 == 0 else stand_pose())
     p.set_mouth("open" if i % 3 == 0 else ("smile" if i % 2 else "neutral"))
 
 cam = camera(lens=28); cd = cam.data
+STRING_LIGHTS = [o for o in bpy.data.objects if o.name.split(".")[0].startswith(("wire", "bulb"))]
 sc = bpy.context.scene
 render_setup(W, H, ENGINE, SMP, fps=FPS)
 
@@ -53,6 +55,9 @@ def set_frame(f):
         e.location = (lx, hy - gap, 0.02 * math.sin(t * 9 + seed))
         e.rotation_euler = (0.006 * math.sin(t * 7 + seed), 0.004 * math.sin(t * 5 + seed), math.pi)
     cd.dof.use_dof = False
+    crane = 5.0 <= t < 7.5               # the crane flies through the string lights: hide them for this shot
+    for o in STRING_LIGHTS:
+        o.hide_render = crane
     if t < 2.5:                      # 1: low front tracking, Ruvo runs at us, buses right behind
         u = t / 2.5
         cam.location = (0.9 - 0.6 * u, hy + 4.6 - 0.8 * u, 0.55)
@@ -64,8 +69,8 @@ def set_frame(f):
         cd.lens = 30; look_at(cam, (0, hy - 3.0 - 1.0 * u, 1.2))
     elif t < 7.5:                    # 3: crane up over the bus train
         u = smooth((t - 5.0) / 2.5)
-        cam.location = (-7.5 + 3.0 * u, hy + 6 - 4 * u, 2.0 + 15.0 * u)
-        cd.lens = 24; look_at(cam, (0, hy - 14.0 * u - 2, 0.5))
+        cam.location = (-3.4 - 1.4 * u, hy + 5.0 + 4.5 * u, 2.0 + 13.0 * u)
+        cd.lens = 26 - 2 * u; look_at(cam, (0.0, hy - 2.0 - 8.0 * u, 1.0 - 1.0 * u))
     else:                            # 4: close front push-in, shallow focus, big grin
         u = smooth((t - 7.5) / 2.5)
         cam.location = (0.35, hy + 2.9 - 1.1 * u, 1.38)

@@ -74,3 +74,13 @@ def street(tod="morning"):
     for o in dst.objects:
         bpy.context.scene.collection.objects.link(o)
     return st
+
+def clear_spot(x, y, min_gap=1.6):
+    """nudge a sidewalk spot along the street so a person never stands inside a tree or lamp"""
+    posts = [o.location for o in bpy.data.objects if o.name.split(".")[0].startswith(("trunk", "lamp")) and not o.name.startswith("lampb")]
+    for _ in range(6):
+        hit = [p for p in posts if abs(p.x - x) < 1.2 and abs(p.y - y) < min_gap]
+        if not hit:
+            break
+        y = hit[0].y + min_gap * (1 if y >= hit[0].y else -1) + 0.05
+    return x, y

@@ -9,6 +9,7 @@ import bpy, bmesh, math, os, sys
 from mathutils import Vector, Euler, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_PATH = os.path.join(HERE, "..", "assets", "fonts", "InterDisplay-Black.otf")   # shipped with the repo, same on every machine
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 
 def hexcol(h, a=1.0):
@@ -317,8 +318,8 @@ class Character:
             self._part(k + "_hand", bm_sphere(D["hand_r"] * 1.05, 24, 12), M["skin"], R[k + "_wr"], (0, 0, -0.03))
             # legs
             self._part(k + "_thigh", bm_capsule(0.105, 0.088, D["thigh"]), M["pants"], R[k + "_hip"], sub=1)
-            self._part(k + "_shin", bm_capsule(0.088, 0.084, D["shin"] - 0.04), M["pants"], R[k + "_knee"], sub=1)
-            self._part(k + "_tcuff", bm_cyl(0.088, 0.035, 24), mat("pcuff", 0x1F2742, 0.8), R[k + "_knee"], (0, 0, -D["shin"] + 0.045), sub=1, outline=False)
+            self._part(k + "_shin", bm_capsule(0.088, 0.084, D["shin"] - 0.095), M["pants"], R[k + "_knee"], sub=1)
+            self._part(k + "_tcuff", bm_cyl(0.088, 0.035, 24), mat("pcuff", 0x1F2742, 0.8), R[k + "_knee"], (0, 0, -D["shin"] + 0.075), sub=1, outline=False)
             self._shoe(k)
 
     def _face(self, hr):
@@ -389,21 +390,81 @@ class Character:
         if o.get("mustache"):
             self._part("mustache", bm_sphere(1, 20, 10, (0.07, 0.02, 0.022)), self.M["ink"], R["head"], (0, -hr * 0.97, -0.07), outline=False)
 
+    # sneaker sections along the foot (heel +Y -> toe -Y): (y, half-width, half-height, z-centre)
+    SHOE = [(0.088, 0.046, 0.044, 0.012), (0.064, 0.064, 0.064, 0.012), (0.025, 0.071, 0.068, 0.006), (-0.025, 0.075, 0.060, -0.010),
+            (-0.080, 0.078, 0.048, -0.026), (-0.130, 0.074, 0.038, -0.038), (-0.168, 0.058, 0.030, -0.045), (-0.192, 0.032, 0.020, -0.048)]
+
     def _shoe(self, k):
+        """solid sports sneaker: shaped upper, two-layer sole that follows the footprint, toe cap,
+        navy laces, orange heel tab + tongue + side band, and the chest-dot logo on the outside."""
         M, R = self.M, self.j
-        # rounded sneaker: loft along the foot (y forward = -Y), sole underneath, stripe on the side
-        secs = []
-        for y, w, h in [(0.07, 0.062, 0.055), (0.04, 0.076, 0.078), (-0.03, 0.080, 0.074), (-0.10, 0.076, 0.058), (-0.15, 0.060, 0.040), (-0.175, 0.034, 0.024)]:
-            secs.append((y, w, h, 0, 0, 0.35))
-        bm = bm_loft(secs, seg=28)
-        # loft is along z; rotate so it runs along -Y
-        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-90), 3, "X"))
-        ob = self._part(k + "_shoe", bm, M["shoe"], R[k + "_ank"], (0, -0.02, -0.035), sub=2, w=0.01)
-        sole = bm_box(0.17, 0.28, 0.03)
-        self._part(k + "_sole", sole, M["sole"], R[k + "_ank"], (0, -0.055, -0.095), sub=0, w=0.008).modifiers.new("b", "BEVEL").width = 0.012
+        A = R[k + "_ank"]
         side = 1 if k == "l" else -1
-        st = tube_curve(f"{self.name}_{k}_stripe", [(side * 0.068, 0.02, -0.06), (side * 0.072, -0.04, -0.05), (side * 0.062, -0.10, -0.07)], 0.008, M["stripe"], self.coll, R[k + "_ank"])
-        self.parts.append(st)
+        OZ = -0.010                                    # upper offset under the ankle joint (upper sits ON the sole)
+        orange = M["stripe"]; navy = M["ink"]
+        mid_m = mat("midsole", 0xF6F7FB, 0.5); out_m = mat("outsole", 0x8E95B5, 0.7)
+        # --- upper
+        secs = [(y, w, h, 0.0, -zc, 0.42) for (y, w, h, zc) in self.SHOE]
+        bm = bm_loft(secs, seg=32)
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-90), 3, "X"))
+        up = self._part(k + "_shoe", bm, M["shoe"], A, (0, -0.02, OZ), sub=2, w=0.010)
+        def top(y):                                    # height of the upper's top at y (upper-local)
+            for (y0, w0, h0, z0), (y1, w1, h1, z1) in zip(self.SHOE, self.SHOE[1:]):
+                if y1 <= y <= y0:
+                    u = (y0 - y) / (y0 - y1); return lerp(z0 + h0, z1 + h1, u), lerp(w0, w1, u)
+            return self.SHOE[-1][3] + self.SHOE[-1][2], self.SHOE[-1][1]
+        # --- sole: footprint outline (wider than the upper), extruded, rounded; white midsole + grey outsole
+        def footprint(pad, n=48):
+            ys0, ys1 = self.SHOE[0][0] + 0.006, self.SHOE[-1][0] - 0.014
+            pts = []
+            for i in range(n):
+                s_ = i / (n - 1); y = lerp(ys0, ys1, s_)
+                wy = top(min(max(y, ys1 + 0.001), ys0 - 0.001))[1] if ys1 < y < ys0 else 0.03
+                end = max(0.0, 1 - (2 * s_ - 1) ** 2) ** 0.30
+                pts.append((wy + pad) * end)
+            ys = [lerp(ys0, ys1, i / (n - 1)) for i in range(n)]
+            ring = [(-pts[i], ys[i]) for i in range(n)] + [(pts[i], ys[i]) for i in range(n - 2, 0, -1)]
+            return ring
+        for nm, pad, z0, z1, m_, bev_ in (("mid", 0.010, -0.092, -0.064, mid_m, 0.012), ("out", 0.012, -0.112, -0.090, out_m, 0.008)):
+            sb = bmesh.new()
+            vs = [sb.verts.new((x, y, z0)) for (x, y) in footprint(pad)]
+            f = sb.faces.new(vs)
+            ext = bmesh.ops.extrude_face_region(sb, geom=[f])
+            bmesh.ops.translate(sb, vec=(0, 0, z1 - z0), verts=[e for e in ext["geom"] if isinstance(e, bmesh.types.BMVert)])
+            bmesh.ops.recalc_face_normals(sb, faces=sb.faces)
+            so = self._part(f"{k}_sole_{nm}", sb, m_, A, (0, -0.02, 0.0), sub=0, w=0.007)
+            so.modifiers.new("bev", "BEVEL").width = bev_
+            so.modifiers["bev"].segments = 3
+            so.modifiers.move(len(so.modifiers) - 1, 0)
+            for p_ in so.data.polygons:
+                p_.use_smooth = True
+        # toe spring: tilt the toe a hair upward by rotating the sole pieces? (kept flat for clean contact)
+        # --- toe cap (soft white bumper on the front)
+        tc = bm_sphere(1, 24, 12, (0.052, 0.030, 0.020))
+        self._part(k + "_toecap", tc, mid_m, up, (0, -0.170, -0.046), sub=1, w=0.005)
+        # --- heel pull tab (orange loop at the back of the collar)
+        tz_h, _ = top(0.080)
+        self._part(k + "_tab", bm_sphere(1, 16, 8, (0.018, 0.008, 0.026)), orange, up, (0, 0.093, tz_h - 0.006), (0.35, 0, 0), sub=1, w=0.004)
+        # --- tongue (orange) + collar opening (navy) + laces (navy)
+        tz, _ = top(0.030)
+        self._part(k + "_tongue", bm_sphere(1, 20, 10, (0.036, 0.012, 0.034)), orange, up, (0, 0.012, tz + 0.006), (-0.55, 0, 0), sub=1, w=0.005)
+        self._part(k + "_collar", bm_sphere(1, 24, 8, (0.050, 0.040, 0.010)), navy, up, (0, 0.058, top(0.058)[0] - 0.004), outline=False)
+        for q, y in enumerate((-0.012, -0.040, -0.068)):
+            z_, w_ = top(y)
+            pts = [(-w_ * 0.48, y, z_ - 0.004), (0, y - 0.004, z_ + 0.004), (w_ * 0.48, y, z_ - 0.004)]
+            c = tube_curve(f"{self.name}_{k}_lace{q}", pts, 0.0070, navy, self.coll, up); self.parts.append(c)
+        # --- orange rand line all round the sole (between white midsole and grey outsole)
+        fp = footprint(0.0125)
+        cu = bpy.data.curves.new(f"{self.name}_{k}_rand", "CURVE"); cu.dimensions = "3D"
+        sp = cu.splines.new("POLY"); sp.points.add(len(fp) - 1)
+        for p_, (x, y) in zip(sp.points, fp):
+            p_.co = (x, y, -0.090, 1)
+        sp.use_cyclic_u = True; cu.bevel_depth = 0.0065; cu.bevel_resolution = 3
+        rd = bpy.data.objects.new(f"{self.name}_{k}_rand", cu); cu.materials.append(orange); link(rd, self.coll)
+        rd.parent = A; rd.location = (0, -0.02, 0.0); self.parts.append(rd)
+        dot = bm_cyl(0.016, 0.006, 20)
+        self._part(k + "_logo", dot, orange, up, (side * 0.074, 0.005, -0.012), (0, math.radians(90), 0), outline=True, w=0.003)
+        self._part(k + "_logodot", bm_cyl(0.006, 0.008, 12), M["white"], up, (side * 0.077, 0.005, -0.012), (0, math.radians(90), 0), outline=False)
 
     # ---------------------------------------------------------- posing
     def pose(self, P):
@@ -469,7 +530,7 @@ def wave_pose():
 # ------------------------------------------------------------------ the bus (real 3D: sides, roof, wheels, glass)
 BUS_BLUE = 0x3E7FD6
 
-def build_bus(name="Bus", number="42", driver_outfit="mint", coll=None):
+def build_bus(name="Bus", number="42", driver_outfit="mint", coll=None, red=False, side_text=None):
     """returns a collection containing a full 3D city bus (11 m), origin at front-centre on the ground,
     pointing -Y (front faces the camera when the camera is at -Y)."""
     coll = coll or bpy.data.collections.new(name)
@@ -536,12 +597,26 @@ def build_bus(name="Bus", number="42", driver_outfit="mint", coll=None):
     t = bpy.data.objects.new(name + "_num", cu); cu.materials.append(num_m); link(t, coll)
     t.location = (0, -0.055, Hh - 0.2); t.rotation_euler = (math.radians(90), 0, 0)
     # driver behind the windscreen + a few passengers in the windows
-    drv = Character(name + "_drv", driver_outfit, coll=coll, scale=1.0, outline=False, detail=False)
-    drv.j["root"].location = (-0.55, 0.85, gz + 0.62)
-    drv.pose({"l_hip": (-80, 0, 0), "r_hip": (-80, 0, 0), "l_knee": (80, 0, 0), "r_knee": (80, 0, 0),
-              "l_sh": (-55, 0, 10), "r_sh": (-55, 0, -10), "l_el": (-60, 0, 0), "r_el": (-60, 0, 0)})
+    if driver_outfit:
+        drv = Character(name + "_drv", driver_outfit, coll=coll, scale=1.0, outline=False, detail=False)
+        drv.j["root"].location = (-0.55, 0.85, gz + 0.62)
+        drv.pose({"l_hip": (-80, 0, 0), "r_hip": (-80, 0, 0), "l_knee": (80, 0, 0), "r_knee": (80, 0, 0),
+                  "l_sh": (-55, 0, 10), "r_sh": (-55, 0, -10), "l_el": (-60, 0, 0), "r_el": (-60, 0, 0)})
     wheel = bmesh.new(); bmesh.ops.create_circle(wheel, segments=1, radius=1)
     part("steer", bm_sphere(1, 24, 6, (0.22, 0.22, 0.03)), mat("steer", 0x2A2D4F, 0.4), (-0.55, 0.40, gz + 1.62), (math.radians(60), 0, 0), outline=0.006)
+    if red:      # frozen in the jam: brake lights on + red roof beacon (reads from above too)
+        for sd in (-1, 1):
+            part(f"brake{sd}", bm_box(0.3, 0.08, 0.45), mat("brakeglow", 0xFF2E45, 0.3, emit=8.0), (sd * (Wd / 2 - 0.3), L + 0.05, gz + 0.8), outline=0.0)
+        part("beacon", bm_box(Wd * 0.72, L * 0.57, 0.08), mat("redroof", 0xFF3B4E, 0.4, emit=6.0), (0, L * 0.5, Hh + 0.25), outline=0.0)
+    if side_text:
+        for sd in (-1, 1):
+            cu2 = bpy.data.curves.new(name + f"_side{sd}", "FONT"); cu2.body = side_text; cu2.align_x = "CENTER"; cu2.align_y = "CENTER"; cu2.size = 0.62; cu2.extrude = 0.01
+            try:
+                cu2.font = bpy.data.fonts.load(FONT_PATH, check_existing=True)
+            except Exception:
+                pass
+            t2 = bpy.data.objects.new(name + f"_side{sd}", cu2); cu2.materials.append(mat("white", 0xFFFFFF, 0.3)); link(t2, coll)
+            t2.location = (sd * (Wd / 2 + 0.02), L * 0.55, gz + 2.05); t2.rotation_euler = (math.radians(90), 0, sd * math.radians(90))
     pal = ["sky", "lilac", "berry", "mint", "grandpa"]
     for i in range(4):
         sd = 1 if i % 2 else -1
@@ -652,8 +727,10 @@ def build_street(length=400.0, seed=3, tod="sunset"):
             part(f"lamp{sd}{k}", bm_cyl(0.09, 5.0, 12), mat("lamppost", 0x2A3160, 0.5), (sd * (road_w / 2 + 0.7), yy, 2.5), outline=0.02)
             part(f"lampb{sd}{k}", bm_sphere(0.32, 16, 8), mat("lampbulb", 0xFFE7A0, 0.2, emit=4.0), (sd * (road_w / 2 + 0.7), yy, 5.1))
             if k % 2 == 0:
-                part(f"trunk{sd}{k}", bm_cyl(0.16, 2.4, 10), mat("trunk", 0x7A5A44, 0.8), (sd * (road_w / 2 + 2.6), yy + 9, 1.3), outline=0.02)
-                part(f"crown{sd}{k}", bm_sphere(1.5, 20, 12, (1, 1, 1.1)), mat("leaf", 0x3FA37A, 0.8), (sd * (road_w / 2 + 2.6), yy + 9, 3.6), outline=0.04)
+                # trees stand at the curb side of the walk: crown edge stays clear of shops and awnings (>= 0.4 m)
+                tx = sd * (road_w / 2 + 1.25)
+                part(f"trunk{sd}{k}", bm_cyl(0.15, 2.6, 10), mat("trunk", 0x7A5A44, 0.8), (tx, yy + 9, 1.3), outline=0.02)
+                part(f"crown{sd}{k}", bm_sphere(0.95, 20, 12, (1, 1, 1.15)), mat("leaf", 0x3FA37A, 0.8), (tx, yy + 9, 3.3), outline=0.04)
     # string lights across the street
     for k in range(int(length / 14)):
         yy = -30 + k * 14

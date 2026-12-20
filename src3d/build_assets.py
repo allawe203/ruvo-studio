@@ -14,6 +14,10 @@ def save(path, colls):
     for c in colls:
         c.asset_mark()
         c.use_fake_user = True
+    try:
+        bpy.ops.file.pack_all()          # fonts + images travel inside the .blend (identical on Linux and Windows)
+    except Exception as e:
+        print("pack_all:", e)
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
     print("saved", path)
 
@@ -32,9 +36,17 @@ save(os.path.join(A, "cast.blend"), cs)
 # 3 buses (three liveries/numbers, drivers inside)
 reset()
 bs = []
-for nm, num, drv in [("BusA", "42", "mint"), ("BusB", "17", "sky"), ("BusC", "8", "lilac")]:
-    c = build_bus(nm, num, drv); bpy.context.scene.collection.children.link(c); bs.append(c)
+for nm, num, drv, kw in [("BusA", "42", "mint", {}), ("BusB", "17", "sky", {}), ("BusC", "8", "lilac", {}),
+                         ("Bus42", "42", "grandpa", {}), ("BusAR", "42", "mint", {"red": True}), ("BusBR", "17", "sky", {"red": True}),
+                         ("BusCR", "8", "lilac", {"red": True}), ("Bus42R", "42", "grandpa", {"red": True}), ("BusSub", "17", "berry", {"side_text": "SUBSCRIBE"}), ("BusX", "17", None, {}), ("BusX42", "42", None, {})]:
+    c = build_bus(nm, num, drv, **kw); bpy.context.scene.collection.children.link(c); bs.append(c)
 save(os.path.join(A, "bus.blend"), bs)
+
+# 3b locations + props (sets3d.py)
+import sets3d
+reset()
+sets = [sets3d.build_bridge(), sets3d.build_kitchen(), sets3d.build_city(), sets3d.build_park(), sets3d.build_depot(), sets3d.build_news(), sets3d.build_props()]
+save(os.path.join(A, "sets.blend"), sets)
 
 # 4 street set + skies/lights for three times of day
 reset()

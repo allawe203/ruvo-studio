@@ -1,0 +1,1213 @@
+{
+ "dur": 247.18870833333332,
+ "shots": [
+  {
+   "name": "c_01",
+   "start": 0.0,
+   "dur": 1.8,
+   "note": "extreme wide: bridge at sunset, the line of buses"
+  },
+  {
+   "name": "c_02",
+   "start": 1.8,
+   "dur": 0.8839,
+   "note": "ground-level insert: sneakers + bus bumper right behind"
+  },
+  {
+   "name": "c_03",
+   "start": 2.6839,
+   "dur": 1.4834,
+   "note": "close-up profile walking, buses blurred behind"
+  },
+  {
+   "name": "c_04",
+   "start": 4.1673,
+   "dur": 1.5,
+   "note": "low-angle one-point street, sunset, buses fill the street behind him"
+  },
+  {
+   "name": "c_05",
+   "start": 5.6673,
+   "dur": 0.9557,
+   "note": "the whole city from above: every street full of buses"
+  },
+  {
+   "name": "c_06",
+   "start": 6.6229,
+   "dur": 2.043,
+   "note": "this morning: just one"
+  },
+  {
+   "name": "p_01",
+   "start": 8.666,
+   "dur": 2.8708,
+   "note": "Grandpa in his bus seat, record badge"
+  },
+  {
+   "name": "p_02",
+   "start": 11.5367,
+   "dur": 1.1819,
+   "note": "worried you, push-in"
+  },
+  {
+   "name": "p_03",
+   "start": 12.7186,
+   "dur": 1.9,
+   "note": "a bus driver shrugs at you through the windshield"
+  },
+  {
+   "name": "p_04",
+   "start": 14.6186,
+   "dur": 0.5958,
+   "note": "the man with the whistle: low-angle silhouette"
+  },
+  {
+   "name": "p_05",
+   "start": 15.2144,
+   "dur": 3.7041,
+   "note": "ECU: the ticket with one star"
+  },
+  {
+   "name": "w_01",
+   "start": 18.9185,
+   "dur": 3.4676,
+   "note": "wide kitchen, 7:00"
+  },
+  {
+   "name": "w_02",
+   "start": 22.3861,
+   "dur": 1.5992,
+   "note": "insert: the framed photo of bus 42 (push-in)"
+  },
+  {
+   "name": "w_03",
+   "start": 23.9853,
+   "dur": 2.1275,
+   "note": "Grandpa close-up: \"Never late. Not once.\""
+  },
+  {
+   "name": "w_04",
+   "start": 26.1127,
+   "dur": 2.3,
+   "note": "joke: you side-eye"
+  },
+  {
+   "name": "w_05",
+   "start": 28.4127,
+   "dur": 3.3955,
+   "note": "sepia photo: the first city buses were pulled by horses"
+  },
+  {
+   "name": "w_06",
+   "start": 31.8083,
+   "dur": 2.6962,
+   "note": "ECU: the punch closes, a star appears"
+  },
+  {
+   "name": "w_07",
+   "start": 34.5045,
+   "dur": 1.1107,
+   "note": "\"For luck.\" two-shot, you light up"
+  },
+  {
+   "name": "w_08",
+   "start": 35.6152,
+   "dur": 5.5098,
+   "note": "outside: Grandpa's bus 42 drives off honking; you wave"
+  },
+  {
+   "name": "w_09",
+   "start": 41.125,
+   "dur": 3.4453,
+   "note": "Grandpa at the wheel: \"Every bus knows its way home.\""
+  },
+  {
+   "name": "w_10",
+   "start": 44.5703,
+   "dur": 2.9997,
+   "note": "a bus pulls up and stops right in front of you"
+  },
+  {
+   "name": "w_11",
+   "start": 47.57,
+   "dur": 1.2008,
+   "note": "you walk... it follows (tracking)"
+  },
+  {
+   "name": "w_12",
+   "start": 48.7708,
+   "dur": 1.52,
+   "note": "you stop... it stops: low-angle bumper next to you"
+  },
+  {
+   "name": "w_13",
+   "start": 50.2909,
+   "dur": 0.968,
+   "note": "\"Uh... hi?\""
+  },
+  {
+   "name": "w_14",
+   "start": 51.2589,
+   "dur": 1.76,
+   "note": "driver: \"Sorry, kid. Just following.\""
+  },
+  {
+   "name": "w_15",
+   "start": 53.0189,
+   "dur": 4.9771,
+   "note": "the rule, drawn in the world: 5 m + your speed"
+  },
+  {
+   "name": "w_16",
+   "start": 57.996,
+   "dur": 3.0998,
+   "note": "gag: you try the door, it closes in your face"
+  },
+  {
+   "name": "e_01",
+   "start": 61.0958,
+   "dur": 1.7807,
+   "note": "bakery street, 7 buses"
+  },
+  {
+   "name": "e_02",
+   "start": 62.8765,
+   "dur": 3.0398,
+   "note": "queue at the bakery: everyone holding bread"
+  },
+  {
+   "name": "e_03",
+   "start": 65.9163,
+   "dur": 3.3,
+   "note": "one bus = two elephants (in the street)"
+  },
+  {
+   "name": "e_04",
+   "start": 69.2163,
+   "dur": 3.7938,
+   "note": "fourteen elephants tiptoeing behind a kid"
+  },
+  {
+   "name": "e_05",
+   "start": 73.0101,
+   "dur": 1.2897,
+   "note": "the park from above: 58 buses in a ring"
+  },
+  {
+   "name": "e_06",
+   "start": 74.2998,
+   "dur": 2.0003,
+   "note": "ground level: buses whoosh round and round you (merry-go-round)"
+  },
+  {
+   "name": "e_07",
+   "start": 76.3001,
+   "dur": 4.2447,
+   "note": "orbit: top-down ring spins (camera rotates)"
+  },
+  {
+   "name": "e_08",
+   "start": 80.5448,
+   "dur": 0.7616,
+   "note": "kid: \"Cool!\""
+  },
+  {
+   "name": "e_09",
+   "start": 81.3065,
+   "dur": 1.7667,
+   "note": "\"And it gets crazier.\" you look at the camera"
+  },
+  {
+   "name": "e_10",
+   "start": 83.0731,
+   "dur": 2.6,
+   "note": "noon: 600 buses fill the map"
+  },
+  {
+   "name": "e_11",
+   "start": 85.6731,
+   "dur": 2.1796,
+   "note": "one-point street at noon, three lanes of buses behind you"
+  },
+  {
+   "name": "e_12",
+   "start": 87.8528,
+   "dur": 4.9872,
+   "note": "subscribe, written on the side of the next bus"
+  },
+  {
+   "name": "t_01",
+   "start": 92.8399,
+   "dur": 2.8126,
+   "note": ""
+  },
+  {
+   "name": "t_02",
+   "start": 95.6525,
+   "dur": 1.2692,
+   "note": "ECU: the whistle"
+  },
+  {
+   "name": "t_03",
+   "start": 96.9217,
+   "dur": 4.2002,
+   "note": "chief reveal: low angle, buses behind you"
+  },
+  {
+   "name": "t_04",
+   "start": 101.122,
+   "dur": 1.4463,
+   "note": "\"Stand. Still.\""
+  },
+  {
+   "name": "t_05",
+   "start": 102.5683,
+   "dur": 1.6587,
+   "note": "you stop: the buses brake one after another (side view)"
+  },
+  {
+   "name": "t_06a",
+   "start": 104.227,
+   "dur": 3.4,
+   "note": "brake lights cascade backwards along the line (camera pans back)"
+  },
+  {
+   "name": "t_06",
+   "start": 107.627,
+   "dur": 4.4229,
+   "note": "phantom jam: a red wave travels backwards across the city"
+  },
+  {
+   "name": "t_07",
+   "start": 112.0499,
+   "dur": 5.3163,
+   "note": "the whole city frozen"
+  },
+  {
+   "name": "t_08",
+   "start": 117.3662,
+   "dur": 4.4541,
+   "note": "frozen city: drivers waiting (bus fronts in a row)"
+  },
+  {
+   "name": "t_09",
+   "start": 121.8203,
+   "dur": 3.1893,
+   "note": "bus 42, stuck in the middle of it all; Grandpa looks at his watch"
+  },
+  {
+   "name": "l_01",
+   "start": 125.0097,
+   "dur": 4.3055,
+   "note": "bridge wide: you sit, frozen buses behind"
+  },
+  {
+   "name": "l_02",
+   "start": 129.3152,
+   "dur": 6.7483,
+   "note": "LONG silent shot: close-up, slow push-in"
+  },
+  {
+   "name": "l_03",
+   "start": 136.0635,
+   "dur": 4.8351,
+   "note": "Grandpa walks along the line to you, sits down"
+  },
+  {
+   "name": "l_04",
+   "start": 140.8986,
+   "dur": 5.6691,
+   "note": "two-shot on the bridge; Grandpa explains the stars"
+  },
+  {
+   "name": "l_05",
+   "start": 146.5677,
+   "dur": 4.1537,
+   "note": "map: every bus pointed at the star (you)"
+  },
+  {
+   "name": "l_06",
+   "start": 150.7214,
+   "dur": 4.1565,
+   "note": "Grandpa close: \"Every bus knows its way home.\""
+  },
+  {
+   "name": "l_07",
+   "start": 154.8778,
+   "dur": 4.048,
+   "note": "realisation: ECU, eyes widen, route flashes to the depot"
+  },
+  {
+   "name": "l_08",
+   "start": 158.9258,
+   "dur": 1.9389,
+   "note": "you stand up: low angle hero, \"Follow me.\""
+  },
+  {
+   "name": "l_09",
+   "start": 160.8647,
+   "dur": 4.8429,
+   "note": "the math, on the map: 8 km, 60 min, 5 km/h"
+  },
+  {
+   "name": "l_10",
+   "start": 165.7076,
+   "dur": 2.7531,
+   "note": "callback gag: bus door closes on you again"
+  },
+  {
+   "name": "l_11",
+   "start": 168.4607,
+   "dur": 1.2,
+   "note": "ground insert: sneaker push-off, dust"
+  },
+  {
+   "name": "x_01",
+   "start": 169.6607,
+   "dur": 2.7978,
+   "note": "over the bridge, running, buses rolling"
+  },
+  {
+   "name": "x_02",
+   "start": 172.4585,
+   "dur": 1.3,
+   "note": "one-point: through the market, sunset, speed lines"
+  },
+  {
+   "name": "x_03",
+   "start": 173.7585,
+   "dur": 1.6,
+   "note": "tracking past the bakery: buses + afterimages"
+  },
+  {
+   "name": "x_04",
+   "start": 175.3585,
+   "dur": 1.4,
+   "note": "every road you leave is empty"
+  },
+  {
+   "name": "x_05",
+   "start": 176.7585,
+   "dur": 2.6143,
+   "note": "top-down: the whole line moving out of the city"
+  },
+  {
+   "name": "x_06",
+   "start": 179.3728,
+   "dur": 0.7005,
+   "note": "\"Stop!\" chief blocks the road, arms out"
+  },
+  {
+   "name": "x_07",
+   "start": 180.0733,
+   "dur": 3.6967,
+   "note": "top-down: you run circles around him, buses circle too"
+  },
+  {
+   "name": "x_08",
+   "start": 183.77,
+   "dur": 4.4186,
+   "note": "dizzy chief: spinning head, stars"
+  },
+  {
+   "name": "x_09",
+   "start": 188.1886,
+   "dur": 4.2275,
+   "note": "the depot: you sprint in, buses roll in behind"
+  },
+  {
+   "name": "x_10",
+   "start": 192.4161,
+   "dur": 2.0,
+   "note": "through the empty streets: bus 42 racing (tracking), Grandpa determined"
+  },
+  {
+   "name": "x_11",
+   "start": 194.4161,
+   "dur": 1.8575,
+   "note": "the clock: 5:59:57... 58... 59..."
+  },
+  {
+   "name": "x_12",
+   "start": 196.2736,
+   "dur": 3.405,
+   "note": "6:00. Bus 42 pulls in to the last stop (front view, low)"
+  },
+  {
+   "name": "x_13",
+   "start": 199.6787,
+   "dur": 1.757,
+   "note": "record stamp"
+  },
+  {
+   "name": "x_14",
+   "start": 201.4356,
+   "dur": 4.1824,
+   "note": "Grandpa close, smiling at you"
+  },
+  {
+   "name": "x_15",
+   "start": 205.618,
+   "dur": 5.6,
+   "note": "4,000 buses kneel: a wave of bows across the lot"
+  },
+  {
+   "name": "x_16",
+   "start": 211.218,
+   "dur": 6.7824,
+   "note": "low angle on a kneeling bus front + Grandpa"
+  },
+  {
+   "name": "x_17",
+   "start": 218.0004,
+   "dur": 3.7881,
+   "note": "beep beep beeeep: headlights flash in rows"
+  },
+  {
+   "name": "z_01",
+   "start": 221.7885,
+   "dur": 3.4141,
+   "note": "you hand back the ticket; punch makes a second star"
+  },
+  {
+   "name": "z_02",
+   "start": 225.2026,
+   "dur": 2.5762,
+   "note": ""
+  },
+  {
+   "name": "z_03",
+   "start": 227.7788,
+   "dur": 6.0227,
+   "note": "the buses go quiet at home; lights off one by one"
+  },
+  {
+   "name": "z_04",
+   "start": 233.8015,
+   "dur": 2.2185,
+   "note": "next morning: one bus. This time the door opens."
+  },
+  {
+   "name": "z_05",
+   "start": 236.02,
+   "dur": 4.7129,
+   "note": "question to the viewer, you look at camera"
+  },
+  {
+   "name": "z_06",
+   "start": 240.7328,
+   "dur": 3.5559,
+   "note": "tease: cats appear behind you"
+  },
+  {
+   "name": "end_card",
+   "start": 244.2887,
+   "dur": 2.9,
+   "note": ""
+  }
+ ],
+ "lines": {
+  "c1": {
+   "start": 0.6,
+   "end": 2.433875
+  },
+  "c2": {
+   "start": 2.683875,
+   "end": 4.01725
+  },
+  "c3": {
+   "start": 4.16725,
+   "end": 5.872916666666667
+  },
+  "c4": {
+   "start": 6.622916666666667,
+   "end": 8.365958333333333
+  },
+  "p1": {
+   "start": 8.665958333333332,
+   "end": 11.43675
+  },
+  "p2": {
+   "start": 11.53675,
+   "end": 12.368625
+  },
+  "p3": {
+   "start": 12.718625,
+   "end": 15.114374999999999
+  },
+  "p4": {
+   "start": 15.214375,
+   "end": 18.0185
+  },
+  "w1": {
+   "start": 18.9185,
+   "end": 22.286125000000002
+  },
+  "w2": {
+   "start": 22.386125,
+   "end": 23.885291666666667
+  },
+  "w3": {
+   "start": 23.985291666666665,
+   "end": 25.86275
+  },
+  "w4": {
+   "start": 26.11275,
+   "end": 31.508291666666665
+  },
+  "w5": {
+   "start": 31.808291666666666,
+   "end": 34.054541666666665
+  },
+  "w6": {
+   "start": 34.50454166666666,
+   "end": 35.46520833333333
+  },
+  "w7": {
+   "start": 35.61520833333333,
+   "end": 39.77499999999999
+  },
+  "w8": {
+   "start": 41.125,
+   "end": 43.870333333333335
+  },
+  "w9": {
+   "start": 44.57033333333333,
+   "end": 47.07004166666666
+  },
+  "w10": {
+   "start": 47.57004166666666,
+   "end": 48.67083333333333
+  },
+  "w11": {
+   "start": 48.77083333333333,
+   "end": 49.890874999999994
+  },
+  "w12": {
+   "start": 50.29087499999999,
+   "end": 51.158874999999995
+  },
+  "w13": {
+   "start": 51.25887499999999,
+   "end": 52.71891666666666
+  },
+  "w14": {
+   "start": 53.018916666666655,
+   "end": 57.896041666666655
+  },
+  "w15": {
+   "start": 57.996041666666656,
+   "end": 60.29579166666666
+  },
+  "e1": {
+   "start": 61.095791666666656,
+   "end": 62.77649999999999
+  },
+  "e2": {
+   "start": 62.87649999999999,
+   "end": 65.71629166666666
+  },
+  "e3": {
+   "start": 65.91629166666667,
+   "end": 72.31008333333334
+  },
+  "e4": {
+   "start": 73.01008333333334,
+   "end": 74.19979166666667
+  },
+  "e5": {
+   "start": 74.29979166666668,
+   "end": 76.25008333333335
+  },
+  "e6": {
+   "start": 76.30008333333335,
+   "end": 79.84483333333334
+  },
+  "e7": {
+   "start": 80.54483333333334,
+   "end": 81.05645833333334
+  },
+  "e8": {
+   "start": 81.30645833333334,
+   "end": 82.373125
+  },
+  "e9": {
+   "start": 83.073125,
+   "end": 86.85275
+  },
+  "e10": {
+   "start": 87.85275,
+   "end": 92.08991666666667
+  },
+  "t1": {
+   "start": 92.83991666666667,
+   "end": 95.05254166666667
+  },
+  "t2": {
+   "start": 95.65254166666668,
+   "end": 96.77170833333335
+  },
+  "t3": {
+   "start": 96.92170833333334,
+   "end": 101.02195833333334
+  },
+  "t4": {
+   "start": 101.12195833333334,
+   "end": 102.26829166666667
+  },
+  "t5": {
+   "start": 102.56829166666667,
+   "end": 103.427
+  },
+  "t6": {
+   "start": 104.22699999999999,
+   "end": 111.89991666666666
+  },
+  "t7": {
+   "start": 112.04991666666666,
+   "end": 116.56625
+  },
+  "t8": {
+   "start": 117.36625,
+   "end": 121.67033333333333
+  },
+  "t9": {
+   "start": 121.82033333333332,
+   "end": 122.90966666666665
+  },
+  "l1": {
+   "start": 125.00966666666665,
+   "end": 129.11516666666665
+  },
+  "l2": {
+   "start": 129.31516666666664,
+   "end": 131.26345833333332
+  },
+  "l3": {
+   "start": 136.0634583333333,
+   "end": 140.5985833333333
+  },
+  "l3b": {
+   "start": 140.8985833333333,
+   "end": 146.2677083333333
+  },
+  "l3c": {
+   "start": 146.56770833333331,
+   "end": 150.42137499999998
+  },
+  "l4": {
+   "start": 150.721375,
+   "end": 153.57783333333333
+  },
+  "l5": {
+   "start": 154.87783333333334,
+   "end": 158.72583333333336
+  },
+  "l6": {
+   "start": 158.92583333333334,
+   "end": 159.96470833333333
+  },
+  "l7": {
+   "start": 160.86470833333334,
+   "end": 165.60758333333334
+  },
+  "l8": {
+   "start": 165.70758333333333,
+   "end": 168.31070833333334
+  },
+  "l9": {
+   "start": 168.46070833333334,
+   "end": 169.15854166666668
+  },
+  "x1": {
+   "start": 171.15854166666668,
+   "end": 177.17283333333336
+  },
+  "x2": {
+   "start": 179.37283333333335,
+   "end": 179.97329166666668
+  },
+  "x3": {
+   "start": 180.07329166666668,
+   "end": 183.71995833333335
+  },
+  "x4": {
+   "start": 183.76995833333334,
+   "end": 186.33858333333333
+  },
+  "x5": {
+   "start": 188.18858333333333,
+   "end": 191.61612499999998
+  },
+  "x6": {
+   "start": 192.416125,
+   "end": 194.573625
+  },
+  "x7": {
+   "start": 196.27362499999998,
+   "end": 199.37866666666665
+  },
+  "x8": {
+   "start": 199.67866666666666,
+   "end": 201.135625
+  },
+  "x8b": {
+   "start": 201.435625,
+   "end": 205.218
+  },
+  "x9": {
+   "start": 205.618,
+   "end": 215.90041666666667
+  },
+  "x10": {
+   "start": 218.00041666666667,
+   "end": 219.18854166666668
+  },
+  "z1": {
+   "start": 221.78854166666667,
+   "end": 225.10262500000002
+  },
+  "z2": {
+   "start": 225.202625,
+   "end": 227.47879166666667
+  },
+  "z3": {
+   "start": 227.77879166666668,
+   "end": 232.30145833333336
+  },
+  "z4": {
+   "start": 233.80145833333333,
+   "end": 235.66995833333334
+  },
+  "z5": {
+   "start": 236.01995833333334,
+   "end": 240.58283333333333
+  },
+  "z6": {
+   "start": 240.73283333333333,
+   "end": 243.68870833333332
+  }
+ },
+ "meta": {
+  "c1": {
+   "dur": 1.833875,
+   "pause": 0.25,
+   "speaker": "N",
+   "text": "Four thousand buses are following you."
+  },
+  "c2": {
+   "dur": 1.333375,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "And you can't stop walking."
+  },
+  "c3": {
+   "dur": 1.7056666666666667,
+   "pause": 0.35,
+   "speaker": "N",
+   "text": "If you stop... the whole city stops!"
+  },
+  "c4": {
+   "dur": 1.7430416666666666,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "But this morning, it was just one."
+  },
+  "p1": {
+   "dur": 2.7707916666666668,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "By six o'clock tonight, you will break a forty-year record."
+  },
+  "p2": {
+   "dur": 0.831875,
+   "pause": 0.35,
+   "speaker": "N",
+   "text": "Or save it."
+  },
+  "p3": {
+   "dur": 2.39575,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Why are they following you? Who is the man with the whistle?"
+  },
+  "p4": {
+   "dur": 2.804125,
+   "pause": 0.4,
+   "speaker": "N",
+   "text": "And what does Grandpa's tiny ticket have to do with any of it?"
+  },
+  "w1": {
+   "dur": 3.367625,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Seven a.m. Grandpa is driving his very last shift today."
+  },
+  "w2": {
+   "dur": 1.4991666666666668,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Forty years on bus forty-two."
+  },
+  "w3": {
+   "dur": 1.8774583333333332,
+   "pause": 0.25,
+   "speaker": "G",
+   "text": "Never late. Not once."
+  },
+  "w4": {
+   "dur": 5.3955416666666665,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "People joke that his first bus was pulled by horses. And honestly? The first city buses really were."
+  },
+  "w5": {
+   "dur": 2.24625,
+   "pause": 0.05,
+   "speaker": "N",
+   "text": "He punches a little star into your bus ticket."
+  },
+  "w6": {
+   "dur": 0.9606666666666667,
+   "pause": 0.15,
+   "speaker": "G",
+   "text": "For luck."
+  },
+  "w7": {
+   "dur": 4.159791666666667,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "Then he honks goodbye. Beep, beep, beeeep. Two short, one long. It means, I'm home."
+  },
+  "w8": {
+   "dur": 2.7453333333333334,
+   "pause": 0.4,
+   "speaker": "G",
+   "text": "Every bus knows its way home."
+  },
+  "w9": {
+   "dur": 2.4997083333333334,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "You step outside. A bus stops right in front of you."
+  },
+  "w10": {
+   "dur": 1.1007916666666666,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "You walk. It follows."
+  },
+  "w11": {
+   "dur": 1.1200416666666666,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "You stop. It stops."
+  },
+  "w12": {
+   "dur": 0.868,
+   "pause": 0.1,
+   "speaker": "Y",
+   "text": "Uh... hi?"
+  },
+  "w13": {
+   "dur": 1.4600416666666667,
+   "pause": 0.3,
+   "speaker": "D",
+   "text": "Sorry, kid. Just following."
+  },
+  "w14": {
+   "dur": 4.877125,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Here is the rule. Every bus that sees you follows you. Five meters behind. At your speed."
+  },
+  "w15": {
+   "dur": 2.29975,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "They don't listen. And they never, ever let you ride."
+  },
+  "e1": {
+   "dur": 1.6807083333333332,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "By the bakery, it's seven buses."
+  },
+  "e2": {
+   "dur": 2.8397916666666667,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "The baker sells more bread in ten minutes than in a whole week."
+  },
+  "e3": {
+   "dur": 6.393791666666667,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "A city bus weighs about twelve tonnes. That's two elephants. Seven buses is fourteen elephants, tiptoeing behind a kid."
+  },
+  "e4": {
+   "dur": 1.1897083333333334,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "At the park, it's fifty-eight."
+  },
+  "e5": {
+   "dur": 1.9502916666666668,
+   "pause": 0.05,
+   "speaker": "N",
+   "text": "You walk in a circle. They drive in a circle."
+  },
+  "e6": {
+   "dur": 3.54475,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Congratulations. You just built the biggest merry-go-round in history."
+  },
+  "e7": {
+   "dur": 0.511625,
+   "pause": 0.25,
+   "speaker": "K",
+   "text": "Cool!"
+  },
+  "e8": {
+   "dur": 1.0666666666666667,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "And it gets crazier."
+  },
+  "e9": {
+   "dur": 3.779625,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "By noon, six hundred buses. Every street you turn into becomes a bus street."
+  },
+  "e10": {
+   "dur": 4.237166666666667,
+   "pause": 0.35,
+   "speaker": "N",
+   "text": "Quick stop. Well, you can't stop. But you can subscribe. It weighs a lot less than a bus."
+  },
+  "t1": {
+   "dur": 2.212625,
+   "pause": 0.2,
+   "speaker": "A",
+   "text": "Breaking news. Buses. Everywhere."
+  },
+  "t2": {
+   "dur": 1.1191666666666666,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "Then you hear the whistle."
+  },
+  "t3": {
+   "dur": 4.10025,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Chief Bram, the head of city traffic. He blows his whistle before every sentence."
+  },
+  "t4": {
+   "dur": 1.1463333333333334,
+   "pause": 0.3,
+   "speaker": "C",
+   "text": "Stand. Still."
+  },
+  "t5": {
+   "dur": 0.8587083333333333,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "So you stop."
+  },
+  "t6": {
+   "dur": 7.672916666666667,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "Here's the thing about traffic. When one bus brakes, the one behind brakes harder. Then the next. The stop travels backwards like a wave."
+  },
+  "t7": {
+   "dur": 4.516333333333334,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "Scientists call it a phantom traffic jam. And yours is four thousand buses long."
+  },
+  "t8": {
+   "dur": 4.304083333333334,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "Every bus is frozen. Every road is blocked. And somewhere in the middle of it all..."
+  },
+  "t9": {
+   "dur": 1.0893333333333333,
+   "pause": 0.5,
+   "speaker": "N",
+   "text": "Bus forty-two."
+  },
+  "l1": {
+   "dur": 4.1055,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "Five p.m. One hour left. Grandpa has never been late. Not once."
+  },
+  "l2": {
+   "dur": 1.9482916666666668,
+   "pause": 1.6,
+   "speaker": "N",
+   "text": "And because of you, he's about to be."
+  },
+  "l3": {
+   "dur": 4.535125,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "Grandpa climbs out of his stuck bus. He walks all the way to you, and sits down."
+  },
+  "l3b": {
+   "dur": 5.369125,
+   "pause": 0.3,
+   "speaker": "G",
+   "text": "You kept my ticket. One star means last stop. Two stars means home."
+  },
+  "l3c": {
+   "dur": 3.853666666666667,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "So that's it. Every bus that sees your star thinks you are its last stop."
+  },
+  "l4": {
+   "dur": 2.8564583333333333,
+   "pause": 0.5,
+   "speaker": "G",
+   "text": "Every bus knows its way home."
+  },
+  "l5": {
+   "dur": 3.848,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "And then you get it. They follow you. So you can lead them out of the way. All of them."
+  },
+  "l6": {
+   "dur": 1.038875,
+   "pause": 0.3,
+   "speaker": "Y",
+   "text": "Follow me."
+  },
+  "l7": {
+   "dur": 4.742875,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "Eight kilometers to the bus depot. Sixty minutes. You walk about five kilometers an hour."
+  },
+  "l8": {
+   "dur": 2.603125,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "Walking won't make it. And no bus will let you ride."
+  },
+  "l9": {
+   "dur": 0.6978333333333333,
+   "pause": 0.4,
+   "speaker": "N",
+   "text": "So you run."
+  },
+  "x1": {
+   "dur": 6.014291666666667,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "Over the bridge. Through the market. Past the bakery. Four thousand buses behind you, and every road you leave is empty."
+  },
+  "x2": {
+   "dur": 0.6004583333333333,
+   "pause": 0.1,
+   "speaker": "C",
+   "text": "Stop!"
+  },
+  "x3": {
+   "dur": 3.6466666666666665,
+   "pause": 0.05,
+   "speaker": "N",
+   "text": "Chief Bram blocks the road. But you don't stop. You run circles around him."
+  },
+  "x4": {
+   "dur": 2.568625,
+   "pause": 0.25,
+   "speaker": "N",
+   "text": "Four thousand buses, circling one very dizzy man."
+  },
+  "x5": {
+   "dur": 3.4275416666666665,
+   "pause": 0.2,
+   "speaker": "N",
+   "text": "Five fifty-nine. The depot. Four thousand buses roll in behind you."
+  },
+  "x6": {
+   "dur": 2.1575,
+   "pause": 0.5,
+   "speaker": "N",
+   "text": "And through the empty streets, one bus is coming."
+  },
+  "x7": {
+   "dur": 3.1050416666666667,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "Six o'clock. Bus forty-two pulls into its last stop."
+  },
+  "x8": {
+   "dur": 1.4569583333333334,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "Forty years. Never late."
+  },
+  "x8b": {
+   "dur": 3.782375,
+   "pause": 0.4,
+   "speaker": "N",
+   "text": "His first bus was pulled by horses. His last one was cleared by you."
+  },
+  "x9": {
+   "dur": 10.282416666666666,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "Then four thousand buses do something buses really can do. They kneel, lowering themselves the way they do for people stepping on. Eight thousand elephants of bus, bowing to Grandpa."
+  },
+  "x10": {
+   "dur": 1.188125,
+   "pause": 0.6,
+   "speaker": "N",
+   "text": "Beep. Beep. Beeeep."
+  },
+  "z1": {
+   "dur": 3.3140833333333335,
+   "pause": 0.1,
+   "speaker": "N",
+   "text": "You hand Grandpa his lucky ticket. He punches one more star."
+  },
+  "z2": {
+   "dur": 2.2761666666666667,
+   "pause": 0.3,
+   "speaker": "G",
+   "text": "Two stars. You're all home."
+  },
+  "z3": {
+   "dur": 4.522666666666667,
+   "pause": 0.3,
+   "speaker": "N",
+   "text": "The buses stop following. They don't need you anymore. Every bus knows its way home."
+  },
+  "z4": {
+   "dur": 1.8685,
+   "pause": 0.35,
+   "speaker": "N",
+   "text": "Tomorrow, you take the bus. Just one."
+  },
+  "z5": {
+   "dur": 4.562875,
+   "pause": 0.15,
+   "speaker": "N",
+   "text": "If four thousand of anything followed you for a day, what would you pick? Tell me in the comments."
+  },
+  "z6": {
+   "dur": 2.955875,
+   "pause": 0.6,
+   "speaker": "N",
+   "text": "Next time: what if every cat in the city thought you were its owner?"
+  }
+ }
+}
