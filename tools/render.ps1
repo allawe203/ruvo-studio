@@ -6,6 +6,7 @@ $Repo = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path $Scene)) { $Scene = Join-Path $Repo $Scene }
 $Py = Join-Path $Repo ".venv\Scripts\python.exe"
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
+$Out = (Resolve-Path $Out).Path   # absolute, so Blender writes into this folder and done frames are skipped
 $ext = if ($env:RUVO_JPEG -eq "1") { "jpg" } else { "png" }
 $f = $Start
 while ($f -le $End) {

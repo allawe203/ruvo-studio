@@ -9,6 +9,6 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
     $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
 }
 if (-not (Test-Path .venv)) { uv venv -p 3.13 .venv }
-uv pip install --python .venv\Scripts\python.exe "bpy==$BpyVersion" numpy pillow
+uv pip install --python .venv\Scripts\python.exe "bpy==$BpyVersion" numpy soundfile pillow skia-python
 .venv\Scripts\python.exe -c "import bpy; print('bpy', bpy.app.version_string, 'OK')"
 Write-Host "Ready. Next: tools\render.ps1 (see its first lines)"
