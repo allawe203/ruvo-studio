@@ -53,7 +53,7 @@ def claimed():
 
 
 def claim(name, c):
-    for _ in range(20):
+    for _ in range(120):
         head, taken = _remote_tree()
         if c in taken:
             return False
@@ -63,7 +63,7 @@ def claim(name, c):
             run("read-tree", head)
         else:
             run("read-tree", "--empty")
-        note = f"{name} {datetime.datetime.utcnow().isoformat()}Z\n"
+        note = f"{name} {datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")}Z\n"
         blob = run("hash-object", "-w", "--stdin", inp=note)
         run("update-index", "--add", "--cacheinfo", f"100644,{blob},{c:03d}.txt")
         tree = run("write-tree")
@@ -72,10 +72,12 @@ def claim(name, c):
         if r.returncode == 0:
             return True
         err = r.stderr.lower()
-        if not any(k in err for k in ("rejected", "fetch first", "non-fast-forward", "stale info", "failed to push")):
-            raise RuntimeError("could not claim (sign-in or network problem?): " + r.stderr.strip())
-        time.sleep(1)
-    raise RuntimeError(f"could not claim chunk {c}: too many conflicting pushes")
+        if any(k in err for k in ("authentication", "permission", "403", "could not read username")):
+            raise RuntimeError("could not claim (sign-in problem): " + r.stderr.strip())
+        # a lost connection (sleep, Wi-Fi drop) or a conflicting push: wait and try again
+        print(f"claim of chunk {c} did not land, retrying: {r.stderr.strip()[-160:]}", flush=True)
+        time.sleep(1 if "rejected" in err or "fetch first" in err else 60)
+    raise RuntimeError(f"could not claim chunk {c} after many tries")
 
 
 def order(spec):
