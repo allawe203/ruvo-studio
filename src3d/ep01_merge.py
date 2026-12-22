@@ -30,7 +30,7 @@ OV = {
     "c_05": lambda c, t, d: badge(c, "IF YOU STOP...", t - 0.2, y=980, size=80, fill=0xFFFFFF),
     "c_06": lambda c, t, d: counter(c, 1, t - 0.6),
     "p_01": lambda c, t, d: badge(c, "40 YEARS · NEVER LATE", t - 0.3, y=960, size=84),
-    "w_05": lambda c, t, d: badge(c, "REAL FACT", t - 0.3, x=1680, y=110, size=56, fill=0xFFC93C),
+    "w_05": lambda c, t, d: badge(c, "REAL FACT", t - 0.3, x=960, y=1000, size=56, fill=0xFFC93C),
     "w_15": lambda c, t, d: (fx.kinetic_text(c, "5 m", W / 2, 300, 90, t - 1.4, fill=0xFFC93C), fx.kinetic_text(c, "YOUR SPEED", W / 2, 960, 64, t - 3.0, fill=0xFFFFFF)),
     "w_16": lambda c, t, d: fx.kinetic_text(c, "NOPE.", W / 2, 180, 120, t - 1.1, fill=0xFFFFFF),
     "e_01": lambda c, t, d: counter(c, 7, t - 0.3),
