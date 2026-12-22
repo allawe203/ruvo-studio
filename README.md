@@ -71,3 +71,13 @@ rendered twice), renders them, and when its own direction runs out takes any chu
 - laptop: `$env:RUVO_JPEG="1"; $env:RUVO_THREADS="8"; .venv\Scripts\python.exe tools\render_queue.py laptop up:0 renders\laptop --push`
 - vps:    `RUVO_JPEG=1 RUVO_THREADS=3 NICE=10 .venv/bin/python tools/render_queue.py vps up:1860 renders/vps --push`
 - cloud:  `RUVO_JPEG=1 python tools/render_queue.py cloud down:5932 <out_dir>`
+
+### Render presets (measured Dec 22 on the 4-core cloud CPU, 10 s test scene)
+
+| preset | engine | size | samples | s/frame | look |
+|---|---|---|---|---|---|
+| standard (ep01) | Cycles + OIDN denoise | 1280x720 -> 1080p | 10 | ~26 | reference |
+| **fast** | Cycles + OIDN denoise | 960x540 -> 1080p (ffmpeg lanczos) | 4 | ~7.7 | almost identical at viewing size |
+| eevee | Eevee, TAA 8 | 960x540 | 8 | ~45 on CPU (no GPU) | lighter, flatter shadows; needs its own light setup; only worth it on a GPU |
+
+Fast preset: `python src3d/<scene>.py OUT F0 F1 960 540 4` (the merge step upscales to 1080p).
