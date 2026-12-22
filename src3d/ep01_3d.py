@@ -58,7 +58,7 @@ def shrug_pose():
     P["head"] = (0, 0, 8); return P
 
 def arms_out_pose():
-    P = stand_pose(); P["l_sh"] = (0, 0, 85); P["r_sh"] = (0, 0, -85); P["l_el"] = (0, 0, 0); P["r_el"] = (0, 0, 0)
+    P = stand_pose(); P["l_sh"] = (0, -85, 0); P["r_sh"] = (0, 85, 0); P["l_el"] = (0, 0, 0); P["r_el"] = (0, 0, 0)
     return P
 
 def whistle_pose():
@@ -103,6 +103,7 @@ def enter(loc, tod, W, H, SMP):
     if loc == "street":
         L.street(tod)
         S.street_objs = [o for o in bpy.data.objects if o.name.split(".")[0].startswith(("wire", "bulb"))]
+        S.poles = [o for o in bpy.data.objects if o.name.split(".")[0].startswith(("lamp", "lampb")) and o.type == "MESH"]
     else:
         L.append("sets.blend", [{"bridge": "Bridge", "kitchen": "Kitchen", "city": "City", "park": "Park", "depot": "Depot", "news": "News"}[loc]])
         if loc in ("kitchen", "news"):
@@ -147,7 +148,7 @@ def enter(loc, tod, W, H, SMP):
 
 def cast(name):
     if name not in S.cast:
-        kind = {"grandpa": "grandpa", "chief": "chief", "kid": "sky", "anchor": "lilac", "driver": "mint", "baker": "berry",
+        kind = {"grandpa": "grandpa", "chief": "chief", "kid": "sky", "anchor": "navy", "driver": "mint", "baker": "berry",
                 "q1": "mint", "q2": "sky", "q3": "lilac", "q4": "berry", "q5": "grandpa"}[name]
         r = L.cast(kind)
         if name == "kid":
@@ -173,6 +174,8 @@ def begin_frame():
     if S.loc == "street":
         for o in S.street_objs:
             o.hide_render = False
+        for o in getattr(S, "poles", []):
+            o.hide_render = False
 
 def show(name):
     r = cast(name); r.coll.hide_render = False; return r
@@ -186,15 +189,30 @@ def bus(proto, x, y, rz, z=0.0, pitch=0.0, roll=0.0):
 def wobble(tg, seed):
     return 0.015 * math.sin(tg * 9 + seed), 0.005 * math.sin(tg * 7 + seed)
 
-def cam(pos, target, lens=35, dof=None, fstop=2.2, roll=0.0):
+def cam(pos, target, lens=35, dof=None, fstop=2.2, roll=0.0, near=9.0):
     S.cam.location = pos; S.cam.data.lens = lens; look_at(S.cam, target, roll)
+    clear_poles(near)
     if dof:
         S.cam.data.dof.use_dof = True
         S.cam.data.dof.focus_distance = (Vector(pos) - Vector(dof)).length
         S.cam.data.dof.aperture_fstop = fstop
 
+def clear_poles(near=9.0):
+    """street lamp posts closer than `near` metres that stand inside the frame block the view: hide them"""
+    if S.loc != "street" or near <= 0:
+        return
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update()
+    sc = bpy.context.scene
+    for o in getattr(S, "poles", []):
+        p = o.matrix_world.translation
+        for zz in (0.5, 1.6, 3.0, 4.6):
+            q = world_to_camera_view(sc, S.cam, Vector((p.x, p.y, zz)))
+            if 0 < q.z < near and -0.1 < q.x < 1.1 and 0.0 < q.y < 1.0:
+                o.hide_render = True; break
+
 def seat(rig, bx, by, rz, pose):
-    ox, oy, oz = -0.55, 0.85, 0.94
+    ox, oy, oz = 0.45, 0.95, 1.12        # matches the driver seat in bus.blend (right of the windscreen glints)
     c, s_ = math.cos(rz), math.sin(rz)
     rig.place((bx + ox * c - oy * s_, by + ox * s_ + oy * c, oz), rz); rig.pose(pose)
 
@@ -384,8 +402,9 @@ def p_05(t, d, tg):
 
 # ---------- world + rule
 def kitchen_two(g_pose=None, y_pose=None):
-    g = show("grandpa"); g.place((-1.0, 0.6, 0.0), math.radians(90)); g.pose(g_pose or sit_pose())
-    hero_at(1.0, 0.6, math.radians(-90), y_pose or sit_pose())
+    # both cheated 30 deg toward the camera side (-Y) so faces read in 3/4, never pure profile
+    g = show("grandpa"); g.place((-1.0, 0.6, 0.0), math.radians(60)); g.pose(g_pose or sit_pose())
+    hero_at(1.0, 0.6, math.radians(-60), y_pose or sit_pose())
     return g
 
 @shot("w_01", "kitchen", "morning")
@@ -404,12 +423,12 @@ def w_02(t, d, tg):
 @shot("w_03", "kitchen", "morning")
 def w_03(t, d, tg):
     g = kitchen_two(); talk(g, "G", tg); g.set_brows("calm")
-    cam((0.15, 0.05, 1.22), (-1.0, 0.6, 1.2), 45, dof=(-1.0, 0.6, 1.2), fstop=2.0)
+    cam((0.45, -0.75, 1.25), (-1.0, 0.6, 1.12), 40, dof=(-1.0, 0.6, 1.2), fstop=2.0)
 
 @shot("w_04", "kitchen", "morning")
 def w_04(t, d, tg):
-    kitchen_two(y_pose={**sit_pose(), "head": (0, 0, -25 if t > 0.6 else 0)}); S.hero.set_mouth("neutral"); S.hero.set_brows("worried")
-    cam((-0.15, 0.05, 1.22), (1.0, 0.6, 1.2), 45, dof=(1.0, 0.6, 1.2), fstop=2.0)
+    kitchen_two(y_pose={**sit_pose(), "head": (0, 0, -12 if t > 0.6 else 0)}); S.hero.set_mouth("neutral"); S.hero.set_brows("worried")
+    cam((-0.45, -0.75, 1.25), (1.0, 0.6, 1.12), 40, dof=(1.0, 0.6, 1.2), fstop=2.0)
 
 @shot("w_05", "kitchen", "morning")
 def w_05(t, d, tg):
@@ -423,17 +442,17 @@ def w_05(t, d, tg):
             S.sepia = m
         else:
             S.sepia = mat("sepiaflat", 0xC9A27A, 0.8)
-    o = extra_mesh(bm_box(1.0, 0.01, 0.66), 0xFFFFFF, (-0.4, 3.315, 2.15))
+    o = extra_mesh(bm_box(1.0, 0.01, 0.59), 0xFFFFFF, (-0.4, 3.315, 2.15))
     o.data.materials.clear(); o.data.materials.append(S.sepia)
     # UVs for the image: project from the front
     import bmesh as _bm
     bm = _bm.new(); bm.from_mesh(o.data); uv = bm.loops.layers.uv.new()
     for f in bm.faces:
         for lp in f.loops:
-            lp[uv].uv = (lp.vert.co.x / 1.0 + 0.5, lp.vert.co.z / 0.66 + 0.5)
+            lp[uv].uv = (lp.vert.co.x / 1.0 + 0.5, lp.vert.co.z / 0.59 + 0.5)
     bm.to_mesh(o.data); bm.free()
     u = smooth(t / d)
-    cam((-0.4, 2.2 - 0.35 * u, 2.15), (-0.4, 3.35, 2.15), 50)
+    cam((-0.4, 1.55 + 0.2 * u, 2.15), (-0.4, 3.35, 2.15), 50)      # gentle push-in, whole picture (and its "1830s") stays in frame
 
 @shot("w_06", "kitchen", "morning")
 def w_06(t, d, tg):
@@ -454,7 +473,7 @@ def w_07(t, d, tg):
 def w_08(t, d, tg):
     by = 24 - 4.0 * smooth((t - 0.6) / 3.0) * 3
     bus("Bus42", 3.2, by, 0.0)
-    hero_at(5.6, 22, math.radians(90), wave_pose() if (int(t * 3) % 2 == 0) else {**wave_pose(), "r_sh": (0, 0, -130)}); S.hero.set_mouth("open")
+    hero_at(5.6, 22, math.radians(90), wave_pose() if (int(t * 3) % 2 == 0) else {**wave_pose(), "r_el": (0, 0, 70)}); S.hero.set_mouth("open")
     cam((6.0, 13.0, 1.5), (3.0, 22, 1.6), 28)
 
 @shot("w_09", "street", "morning")
@@ -487,9 +506,9 @@ def w_12(t, d, tg):
 
 @shot("w_13", "street", "morning")
 def w_13(t, d, tg):
-    hero_at(0, 16, 0.0, {**stand_pose(), "r_sh": (0, 0, -60), "r_el": (-60, 0, 0)}); talk(S.hero, "Y", tg, closed="worried")
-    line_behind(16, 1, gap=5, tg=tg, protos=("BusB",))
-    cam((0.9, 12.6, 1.6), (0, 16, 1.38), 40, dof=(0, 16, 1.35), fstop=2.2)
+    hero_at(0, 16, 0.0, {**stand_pose(), "r_sh": (0, 140, 0), "r_el": (0, 0, 35 + 20 * math.sin(tg * 9))}); talk(S.hero, "Y", tg, closed="worried"); S.hero.set_brows("worried")
+    bus("BusB", 0.3, 19.2, 0.0)          # right behind him, front toward us
+    cam((0.9, 12.6, 1.6), (0, 16, 1.6), 34, dof=(0, 16, 1.35), fstop=2.8)
 
 @shot("w_14", "street", "morning")
 def w_14(t, d, tg):
@@ -542,9 +561,9 @@ def e_02(t, d, tg):
 def e_03(t, d, tg):
     bus("BusA", -3.2, 30, math.pi)
     for i in range(2):
-        e = S.ele[i]; e.hide_render = False; e.location = (0.8 + i * 2.8, 24 + 1.0 * i, 0); e.rotation_euler = (0, 0, math.radians(180))
+        e = S.ele[i]; e.hide_render = False; e.location = (0.6 + i * 3.6, 23 + 2.2 * i, 0); e.rotation_euler = (0, 0, math.radians(60 - 8 * i))
     S.hero.coll.hide_render = True
-    cam((5.4, 14.0, 2.0), (-0.5, 26, 1.8), 26)
+    cam((5.4, 14.0, 2.0), (0.2, 26, 1.9), 22)
 
 @shot("e_04", "street", "noon")
 def e_04(t, d, tg):
@@ -563,7 +582,7 @@ def e_05(t, d, tg):
 
 def park_ring(tg, n, speed=0.10, cam_hero=False):
     for ring, rr in enumerate((24.0, 28.4)):
-        m = n // 2
+        m = min(n // 2, int(2 * math.pi * rr / 13.5))        # >= 13.5 m per 11 m bus: no overlaps
         for i in range(m):
             a = i / m * 2 * math.pi + tg * speed * (1 if ring == 0 else 0.92)
             bus(("BusA", "BusB", "BusC")[(i + ring) % 3], rr * math.cos(a), rr * math.sin(a), a + math.pi)
@@ -626,7 +645,7 @@ def e_12(t, d, tg):
 def t_01(t, d, tg):
     S.hero.coll.hide_render = True
     a = show("anchor"); a.place((0, 0.95, 0.42), 0); a.pose(sit_pose()); talk(a, "A", tg)
-    cam((0.6, -4.5 + 0.4 * t, 1.6), (0, 1.2, 1.6), 35)
+    cam((0.5, -4.9 + 0.25 * smooth(t / d), 1.75), (0, 1.2, 1.95), 32)
 
 @shot("t_02", "street", "noon")
 def t_02(t, d, tg):
@@ -639,8 +658,8 @@ def t_02(t, d, tg):
 def t_03(t, d, tg):
     hero_at(0, 16, math.pi, stand_pose()); S.hero.set_mouth("worried"); S.hero.set_brows("worried")
     line_behind(16, 18, lanes=(0.0, -3.2, 3.2), gap=5, tg=tg)
-    ch = show("chief"); ch.place((0, 20.5, 0), 0); ch.pose(whistle_pose() if t < 1.2 else point_pose()); ch.set_brows("determined")
-    cam((0.9, 23.5, 0.4), (0, 19, 2.0), 22)
+    ch = show("chief"); ch.place((0, 20.5, 0), 0.95); ch.pose(whistle_pose() if t < 1.2 else point_pose()); ch.set_brows("determined")
+    cam((4.2, 22.8, 1.0), (0.0, 18.3, 1.7), 24)
 
 @shot("t_04", "street", "noon")
 def t_04(t, d, tg):
@@ -690,7 +709,8 @@ def t_08(t, d, tg):
             bus(("BusAR", "BusBR", "BusCR")[(row + li) % 3], lx, 20 - row * 13.5, math.pi)
     for li, lx in enumerate((-3.2, 0.0, 3.2)):
         bus("BusX", lx, 34, math.pi) if False else None
-    cam((-6 + 3.0 * t, 27.0, 2.2), (-6 + 3.0 * t + 0.5, 20, 2.0), 35)
+    px = -3.2 + 6.4 * smooth(t / d)
+    cam((px, 27.0, 2.2), (px + 0.3, 20, 2.0), 35)
 
 @shot("t_09", "street", "noon")
 def t_09(t, d, tg):
@@ -711,8 +731,12 @@ def l_01(t, d, tg):
     line_behind(80, 12, lanes=(0.0, -3.2), gap=6, tg=0, red=lambda *a: True)
     cam((14 - 0.5 * t, 92, 4.0), (0, 76, 1.0), 30)
 
+def bridge_kerb():
+    extra_mesh(bm_box(2.8, 0.7, 0.34), 0xC9CDE6, (0.9, 79.95, 0.17), ol=0.012)
+
 @shot("l_02", "bridge", "sunset")
 def l_02(t, d, tg):
+    bridge_kerb()
     hero_at(0.4, 80, math.pi, sit_pose(-6)); S.hero.j["root"].location.z = -0.18; S.hero.set_mouth("worried"); S.hero.set_brows("worried")
     line_behind(80, 6, gap=6, tg=0, red=lambda *a: True)
     u = smooth(t / d)
@@ -720,6 +744,7 @@ def l_02(t, d, tg):
 
 @shot("l_03", "bridge", "sunset")
 def l_03(t, d, tg):
+    bridge_kerb()
     hero_at(0.4, 80, math.pi, sit_pose()); S.hero.j["root"].location.z = -0.18; S.hero.set_mouth("worried")
     line_behind(80, 10, lanes=(0.0, -3.2), gap=6, tg=0, red=lambda *a: True)
     g = show("grandpa"); walk_t = smooth(t / (d * 0.8))
@@ -731,6 +756,7 @@ def l_03(t, d, tg):
 
 @shot("l_04", "bridge", "sunset")
 def l_04(t, d, tg):
+    bridge_kerb()
     hero_at(0.4, 80, math.pi, sit_pose(12)); S.hero.j["root"].location.z = -0.18; S.hero.set_mouth("neutral"); S.hero.set_brows("calm")
     g = show("grandpa"); g.place((1.4, 80, -0.18), math.pi); g.pose({**sit_pose(-12), "r_sh": (-60, 0, 20), "r_el": (-30, 0, 0)}); talk(g, "G", tg)
     line_behind(80, 6, gap=6, tg=0, red=lambda *a: True)
@@ -760,6 +786,7 @@ def l_07(t, d, tg):
 
 @shot("l_08", "bridge", "sunset")
 def l_08(t, d, tg):
+    bridge_kerb()
     k = smooth(t / 0.8)
     P = sit_pose() if k < 0.5 else stand_pose()
     if t > 0.9:
@@ -802,7 +829,7 @@ def x_01(t, d, tg):
     hy = 90 + 3.0 * t
     hero_at(0, hy, math.pi, run_pose((tg * 1.85) % 1)); S.hero.set_mouth("determined"); S.hero.set_brows("determined")
     line_behind(hy, 16, lanes=(0.0, -3.2), gap=4.4, tg=tg)
-    cam((6.5, hy + 2.0 - t, 3.0), (0, hy - 8, 1.0), 26)
+    cam((6.0, hy + 3.5 - 0.5 * t, 2.2), (0.6, hy - 4.0, 1.0), 24)
 
 @shot("x_02", "street", "sunset")
 def x_02(t, d, tg):
@@ -843,22 +870,22 @@ def x_05(t, d, tg):
 
 @shot("x_06", "street", "sunset")
 def x_06(t, d, tg):
-    ch = show("chief"); ch.place((0, 30, 0), 0); ch.pose(arms_out_pose()); talk(ch, "C", tg, closed="determined"); ch.set_brows("determined")
-    hy = 24 + 3.0 * t
+    ch = show("chief"); ch.place((0, 30, 0), 0.5); ch.pose(arms_out_pose()); talk(ch, "C", tg, closed="determined"); ch.set_brows("determined")
+    hy = 23 + 2.2 * t
     hero_at(0, hy, math.pi, run_pose((tg * 1.85) % 1))
     line_behind(hy, 6, gap=4.4, tg=tg)
-    cam((2.4, 24.5, 1.3), (0, 30, 1.6), 28)
+    cam((9.5, 23.0, 1.4), (0.0, 25.6, 1.5), 30)
 
 @shot("x_07", "street", "sunset")
 def x_07(t, d, tg):
     ch = show("chief"); ch.place((0, 30, 0), 0); ch.pose({**arms_out_pose(), "head": (0, 0, math.degrees(t * 2.6) % 360 - 180)})
     hide_string_lights()
     a = t * 2.6
-    hero_at(2.3 * math.cos(a), 30 + 2.3 * math.sin(a), a + math.pi, run_pose((tg * 1.85) % 1))
-    for i in range(8):
-        b = a - 0.8 - i * 0.785
-        o = bus(("BusA", "BusB", "BusC")[i % 3], 5.0 * math.cos(b), 30 + 5.0 * math.sin(b), b + math.pi); o.scale = (0.62,) * 3
-    cam((0, 29.95, 130), (0, 30, 0), 190)
+    hero_at(1.9 * math.cos(a), 30 + 1.9 * math.sin(a), a + math.pi, run_pose((tg * 1.85) % 1))
+    for i in range(5):          # one neat ring inside the road, evenly spaced, all driving the same way round
+        b = a - 1.0 - i * (2 * math.pi / 5)
+        o = bus(("BusA", "BusB", "BusC")[i % 3], 4.0 * math.cos(b), 30 + 4.0 * math.sin(b), b + math.pi); o.scale = (0.36,) * 3
+    cam((0, 29.95, 130), (0, 30, 0), 300)
 
 @shot("x_08", "street", "sunset")
 def x_08(t, d, tg):
@@ -866,7 +893,8 @@ def x_08(t, d, tg):
     ch.pose({**stand_pose(), "head": (0, 12 * math.sin(t * 6), 25 * math.sin(t * 4)), "spine": (0, 6 * math.sin(t * 3), 0)}); ch.set_mouth("worried"); ch.set_brows("worried")
     for i in range(5):
         a = t * 3 + i * 2 * math.pi / 5
-        extra_mesh(sets3d.star_mesh(0.09, 0.04, 0.03), 0xFFC93C, (0.32 * math.cos(a), 30 + 0.32 * math.sin(a), 1.95), emit=2.5)
+        st = extra_mesh(sets3d.star_mesh(0.09, 0.04, 0.03), 0xFFC93C, (0.32 * math.cos(a), 30 + 0.32 * math.sin(a), 1.95), emit=2.5, ol=0.006)
+        st.rotation_euler = (math.radians(90), 0, math.radians(-20) + 0.3 * math.sin(t * 5 + i))
     S.hero.coll.hide_render = True
     cam((1.0, 27.2, 1.5), (0, 30, 1.55), 40)
 
@@ -906,10 +934,11 @@ def x_12(t, d, tg):
 
 @shot("x_13", "depot", "sunset")
 def x_13(t, d, tg):
-    g = show("grandpa"); g.place((13.0, 22.5, 0), math.radians(-60)); g.pose(cheer_pose(tg)); g.set_mouth("open"); g.set_brows("happy")
-    hero_at(15.0, 23.0, math.radians(60), cheer_pose(tg + 0.3)); S.hero.set_mouth("open"); S.hero.set_brows("happy")
-    bus("Bus42", 14, 21, math.pi)
-    cam((14.0, 30.0, 1.6), (14.0, 22.8, 1.4), 30)
+    g = show("grandpa"); g.place((13.0, 23.2, 0), math.pi - 0.35); g.pose(cheer_pose(tg)); g.set_mouth("open"); g.set_brows("happy")
+    hero_at(15.0, 23.4, math.pi + 0.35, cheer_pose(tg + 0.3)); S.hero.set_mouth("open"); S.hero.set_brows("happy")
+    bus("Bus42", 14, 20.6, math.pi)
+    u = smooth(t / d)
+    cam((14.2, 29.5 - 0.8 * u, 1.45), (14.0, 22.8, 1.75), 30)
 
 @shot("x_14", "depot", "sunset")
 def x_14(t, d, tg):
@@ -966,10 +995,11 @@ def z_01(t, d, tg):
 
 @shot("z_02", "depot", "sunset")
 def z_02(t, d, tg):
-    g = show("grandpa"); g.place((13.0, 22.5, 0), math.radians(-80)); g.pose(stand_pose()); talk(g, "G", tg); g.set_brows("happy")
-    hero_at(15.0, 23.0, math.radians(80), stand_pose()); S.hero.set_mouth("smile"); S.hero.set_brows("happy")
-    bus("Bus42", 14, 21, math.pi)
-    cam((14.0, 28.0, 1.5), (14.0, 22.8, 1.35), 35)
+    g = show("grandpa"); g.place((13.1, 23.2, 0), math.pi - 0.6); g.pose(stand_pose()); talk(g, "G", tg); g.set_brows("happy")
+    hero_at(14.9, 23.4, math.pi + 0.6, stand_pose()); S.hero.set_mouth("smile"); S.hero.set_brows("happy")
+    bus("Bus42", 14, 20.6, math.pi)
+    u = smooth(t / d)
+    cam((14.6 - 0.3 * u, 28.2, 1.45), (14.0, 22.9, 1.7), 34)
 
 @shot("z_03", "depot", "sunset")
 def z_03(t, d, tg):
@@ -980,12 +1010,16 @@ def z_03(t, d, tg):
 
 @shot("z_04", "street", "morning")
 def z_04(t, d, tg):
-    hero_at(2.0, 16, math.radians(90), stand_pose() if t < 1.0 else walk_pose((tg * 1.7) % 1)); S.hero.set_mouth("open"); S.hero.set_brows("happy")
-    if t > 1.0:
-        S.hero.place((2.0 - 0.9 * (t - 1.0), 16, 0), math.radians(90))
+    hero_at(-2.9, 15.1, math.pi + 0.36, stand_pose() if t < 1.2 else walk_pose((tg * 1.7) % 1)); S.hero.set_mouth("open"); S.hero.set_brows("happy")
+    if t > 1.2:          # smiles at us while the bus arrives, then turns and walks to the open door
+        S.hero.place((-2.9 + 0.9 * (t - 1.2), 15.1, 0), math.radians(90))
     by = 16 - 0.9 - 20 * (1 - smooth(t / 0.9))
     bus("BusB", 0, by + 0.9, math.pi)
-    cam((6.5, 10.0, 1.5), (0.5, 15.5, 1.5), 30)
+    op = smooth((t - 0.9) / 0.35)
+    if op > 0.01:            # door slides open: dark doorway grows, door panel slides back along the side
+        extra_mesh(bm_box(0.04, 1.0 * op, 2.0), 0x1A1C33, (-1.335, 15.1, 0.32 + 1.33))
+        extra_mesh(bm_box(0.04, 1.1, 2.1), 0x2E66B5, (-1.37, 15.1 - 1.05 * op, 0.32 + 1.35), ol=0.012)
+    cam((-5.0, 20.5, 1.5), (-1.6, 14.8, 1.4), 30)
 
 @shot("z_05", "street", "morning")
 def z_05(t, d, tg):
@@ -1015,7 +1049,8 @@ if __name__ == "__main__":
     W, H, SMP = (int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (1280, 720, 10)
     os.makedirs(OUT, exist_ok=True)
     JPEG = os.environ.get("RUVO_JPEG", "0") == "1"
-    for f in range(F0, min(F1, NFRAMES)):
+    FL = [int(x) for x in os.environ.get("RUVO_FRAMES", "").split()]      # optional explicit frame list (QC)
+    for f in (FL or range(F0, min(F1, NFRAMES))):
         p = os.path.join(OUT, f"f{f:04d}." + ("jpg" if JPEG else "png"))
         if os.path.exists(p) and os.path.getsize(p) > 0:
             continue

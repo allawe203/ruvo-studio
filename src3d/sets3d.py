@@ -171,6 +171,10 @@ def build_park(ring_r=26.0):
     ring = bm_cyl(ring_r + 6, 0.06, 96)
     _p(C, "p_ring", ring, mat("asphalt", 0x464A73, 0.9), (0, 0, 0.0))
     _p(C, "p_inner", bm_cyl(ring_r - 6, 0.12, 96), mat("pgrass2", 0x8FD490, 0.9), (0, 0, 0.02))
+    for nm in ("p_grass", "p_inner"):          # no green colour bleeding onto the white heads
+        ob = bpy.data.objects.get(nm)
+        if ob is not None:
+            ob.visible_diffuse = False; ob.visible_glossy = False
     _p(C, "p_fount", bm_cyl(3.0, 0.6, 40), mat("stone", 0xC9CDE6, 0.6), (0, 0, 0.3), bev=0.1, ol=0.04)
     _p(C, "p_water", bm_cyl(2.6, 0.05, 40), mat("water", 0x3E6FB5, 0.15, spec=0.8), (0, 0, 0.62))
     R = random.Random(5)
@@ -183,6 +187,9 @@ def build_park(ring_r=26.0):
         a = q / 8 * 2 * math.pi
         x, y = (ring_r + 7.5) * math.cos(a), (ring_r + 7.5) * math.sin(a)
         _p(C, f"p_bench{q}", bm_box(1.8, 0.5, 0.1), mat("kwood", 0x9B6A45, 0.6), (x, y, 0.5), (0, 0, a + math.pi / 2), bev=0.02, ol=0.015)
+        ta = a + math.pi / 2
+        for lg in (-0.75, 0.75):          # legs: the bench stands on the grass instead of floating
+            _p(C, f"p_bleg{q}{lg}", bm_box(0.1, 0.42, 0.45), mat("lamppost", 0x2A3160, 0.5), (x + lg * math.cos(ta), y + lg * math.sin(ta), 0.225), (0, 0, ta), ol=0.01)
     for k in range(48):
         a = k / 48 * 2 * math.pi
         _p(C, f"p_dash{k}", bm_box(0.18, 1.8, 0.02), mat("paint", 0xE9E3C8, 0.6), (ring_r * math.cos(a), ring_r * math.sin(a), 0.04), (0, 0, a))
@@ -213,6 +220,24 @@ def build_depot():
         for sd in (-1, 1):
             _p(C, f"d_lamp{sd}{k}", bm_cyl(0.1, 7.0, 10), mat("lamppost", 0x2A3160, 0.5), (sd * 120, -20 + k * 18, 3.5), ol=0.02)
             _p(C, f"d_lampb{sd}{k}", bm_sphere(0.4, 14, 8), mat("lampbulb", 0xFFE7A0, 0.2, emit=4.0), (sd * 120, -20 + k * 18, 7.1))
+    # town skyline + fence behind the last stop (so a camera looking back never sees an empty void)
+    R = random.Random(11)
+    cols = [0xC97B84, 0x8E7CC3, 0xF2B880, 0x7FB7BE, 0xB08BBB, 0xE8C9A8]
+    # the entry road (x 4, width 24) comes in through a gap in the fence and the town
+    _p(C, "d_road", bm_box(300, 160, 0.2), mat("asphalt", 0x464A73, 0.9), (4, -118, -0.1))
+    for sd, (x0, x1) in enumerate(((-130, -8), (16, 130))):
+        _p(C, f"d_fence{sd}", bm_box(x1 - x0, 0.3, 1.4), mat("dfence", 0x2A3160, 0.6), ((x0 + x1) / 2, -39, 0.7), bev=0.05, ol=0.03)
+    for i in range(30):
+        x = -140 + i * 9.5 + R.uniform(-2, 2); w = R.uniform(7, 12); h = R.uniform(10, 34)
+        if abs(x - 4) < 12 + w / 2:
+            continue
+        _p(C, f"d_town{i}", bm_box(w, w, h), window_shader(f"dtown{i}", cols[i % len(cols)]), (x, -50 - R.uniform(0, 14), h / 2), bev=0.25, ol=0.08)
+    for i in range(14):
+        x = R.uniform(-120, 120)
+        if abs(x - 4) < 14:
+            continue
+        _p(C, f"d_ttrunk{i}", bm_cyl(0.2, 2.6, 10), mat("trunk", 0x7A5A44, 0.8), (x, -42.5, 1.3), ol=0.02)
+        _p(C, f"d_tcrown{i}", bm_sphere(R.uniform(1.6, 2.3), 18, 10), mat("leaf", 0x3FA37A, 0.8), (x, -42.5, 3.6), ol=0.05)
     return C
 
 # ------------------------------------------------------------------ NEWSROOM

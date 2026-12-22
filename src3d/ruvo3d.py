@@ -25,6 +25,7 @@ OUTFITS = {
     "mint":    dict(hoodie=0x3DDC97, dark=0x23A56E, pants=0x2B3556, shoe=0xF6F7FB, sole=0xC9CFDD, stripe=0x3DDC97),
     "sky":     dict(hoodie=0x4CC9F0, dark=0x2A93B8, pants=0x2B3556, shoe=0xF6F7FB, sole=0xC9CFDD, stripe=0x4CC9F0),
     "lilac":   dict(hoodie=0xA78BFA, dark=0x7C5FDB, pants=0x2B3556, shoe=0xF6F7FB, sole=0xC9CFDD, stripe=0xA78BFA),
+    "navy":    dict(hoodie=0x3E6FD6, dark=0x2A4FA8, pants=0x2B3556, shoe=0xF6F7FB, sole=0xC9CFDD, stripe=0x3E6FD6),
     "berry":   dict(hoodie=0xE8475F, dark=0xB52E44, pants=0x2B3556, shoe=0xF6F7FB, sole=0xC9CFDD, stripe=0xE8475F),
 }
 
@@ -524,7 +525,7 @@ def stand_pose(smile_arms=False):
 
 def wave_pose():
     P = stand_pose()
-    P["r_sh"] = (0, 0, -150); P["r_el"] = (0, -30, 0)
+    P["r_sh"] = (0, 140, 0); P["r_el"] = (0, 0, 35)          # arm up beside the head (Y swings the arm sideways)
     return P
 
 # ------------------------------------------------------------------ the bus (real 3D: sides, roof, wheels, glass)
@@ -599,11 +600,11 @@ def build_bus(name="Bus", number="42", driver_outfit="mint", coll=None, red=Fals
     # driver behind the windscreen + a few passengers in the windows
     if driver_outfit:
         drv = Character(name + "_drv", driver_outfit, coll=coll, scale=1.0, outline=False, detail=False)
-        drv.j["root"].location = (-0.55, 0.85, gz + 0.62)
+        drv.j["root"].location = (0.45, 0.95, gz + 0.80)   # right of the glints, head clear of the dash
         drv.pose({"l_hip": (-80, 0, 0), "r_hip": (-80, 0, 0), "l_knee": (80, 0, 0), "r_knee": (80, 0, 0),
                   "l_sh": (-55, 0, 10), "r_sh": (-55, 0, -10), "l_el": (-60, 0, 0), "r_el": (-60, 0, 0)})
     wheel = bmesh.new(); bmesh.ops.create_circle(wheel, segments=1, radius=1)
-    part("steer", bm_sphere(1, 24, 6, (0.22, 0.22, 0.03)), mat("steer", 0x2A2D4F, 0.4), (-0.55, 0.40, gz + 1.62), (math.radians(60), 0, 0), outline=0.006)
+    part("steer", bm_sphere(1, 24, 6, (0.22, 0.22, 0.03)), mat("steer", 0x2A2D4F, 0.4), (0.45, 0.55, gz + 1.42), (math.radians(60), 0, 0), outline=0.006)
     if red:      # frozen in the jam: brake lights on + red roof beacon (reads from above too)
         for sd in (-1, 1):
             part(f"brake{sd}", bm_box(0.3, 0.08, 0.45), mat("brakeglow", 0xFF2E45, 0.3, emit=8.0), (sd * (Wd / 2 - 0.3), L + 0.05, gz + 0.8), outline=0.0)
@@ -615,8 +616,10 @@ def build_bus(name="Bus", number="42", driver_outfit="mint", coll=None, red=Fals
                 cu2.font = bpy.data.fonts.load(FONT_PATH, check_existing=True)
             except Exception:
                 pass
-            t2 = bpy.data.objects.new(name + f"_side{sd}", cu2); cu2.materials.append(mat("white", 0xFFFFFF, 0.3)); link(t2, coll)
-            t2.location = (sd * (Wd / 2 + 0.02), L * 0.55, gz + 2.05); t2.rotation_euler = (math.radians(90), 0, sd * math.radians(90))
+            part(f"adpanel{sd}", bm_box(0.05, 4.6, 0.95), mat("adpanel", 0x1E2140, 0.5), (sd * (Wd / 2 + 0.04), L * 0.55, gz + 2.05), bev=0.04, outline=0.012)
+            cu2.extrude = 0.03; cu2.offset = 0.012
+            t2 = bpy.data.objects.new(name + f"_side{sd}", cu2); cu2.materials.append(mat("adtext", 0xFFC93C, 0.4, emit=1.2)); link(t2, coll)
+            t2.location = (sd * (Wd / 2 + 0.10), L * 0.55, gz + 2.05); t2.rotation_euler = (math.radians(90), 0, sd * math.radians(90))
     pal = ["sky", "lilac", "berry", "mint", "grandpa"]
     for i in range(4):
         sd = 1 if i % 2 else -1
